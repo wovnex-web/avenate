@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVENATE Cóctel-Café · Coctelería de autor en Córdoba</title>
+<meta name="description" content="Coctelería de autor y café de especialidad en pleno centro de Córdoba. Plaza del Escudo 1.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500;1,700&family=DM+Sans:wght@400;500;700&family=Monoton&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0e3a3d; --teal2:#145055; --deep:#08201f;
+  --pink:#ff3fb4; --lime:#b8f53a; --coral:#ff7a63; --gold:#d8b25a;
+  --cream:#f6efe3; --muted:#b9cfc9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--deep);color:var(--cream);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1150px,92%);margin:0 auto}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.1}
+.eyebrow{font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:var(--lime);font-weight:700}
+
+/* patrón floral sutil */
+.floral{background-color:var(--teal);background-image:
+  radial-gradient(circle at 20% 30%,rgba(255,63,180,.10) 0 18px,transparent 19px),
+  radial-gradient(circle at 70% 60%,rgba(184,245,58,.08) 0 26px,transparent 27px),
+  radial-gradient(circle at 45% 85%,rgba(216,178,90,.10) 0 12px,transparent 13px),
+  radial-gradient(ellipse at 85% 15%,rgba(255,122,99,.09) 0 22px,transparent 23px);
+  background-size:180px 180px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s}
+nav.solid{background:rgba(8,32,31,.92);backdrop-filter:blur(8px)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--pink)}
+.brand span{font-family:'Monoton',cursive;font-size:1.35rem;color:#fff;text-shadow:0 0 8px var(--pink),0 0 18px var(--pink)}
+.links{display:flex;gap:26px;list-style:none}
+.links a{text-decoration:none;font-weight:500;font-size:.95rem;opacity:.9}
+.links a:hover{color:var(--lime)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
+
+/* hero */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;position:relative;
+  background:linear-gradient(180deg,rgba(8,32,31,.35),rgba(8,32,31,.8)),url(img/bartender.jpg) center/cover}
+.hero-in{padding:120px 0 80px}
+.neon{font-family:'Monoton',cursive;font-size:clamp(3rem,11vw,8.5rem);color:#fff;letter-spacing:.04em;
+  text-shadow:0 0 6px #fff,0 0 16px var(--pink),0 0 36px var(--pink),0 0 70px var(--pink);animation:flick 6s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}}
+.hero .sub{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.2rem,2.6vw,1.8rem);margin-top:6px}
+.hero .tag{margin:18px auto 0;max-width:560px;color:var(--muted)}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;padding:14px 28px;border-radius:40px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-pink{background:var(--pink);color:#fff;box-shadow:0 0 22px rgba(255,63,180,.55)}
+.btn-line{border:2px solid var(--lime);color:var(--lime)}
+.rating{display:inline-flex;gap:8px;align-items:center;margin-top:26px;padding:8px 16px;border-radius:30px;background:rgba(0,0,0,.35);font-size:.92rem}
+.rating b{color:var(--gold)}
+
+/* marquee */
+.marquee{background:var(--lime);color:var(--deep);overflow:hidden;white-space:nowrap;padding:12px 0;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.9rem}
+.marquee div{display:inline-block;animation:mq 28s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* casa */
+section{padding:100px 0}
+.casa .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.casa h2{font-size:clamp(2rem,4.5vw,3.3rem);margin:10px 0 18px}
+.casa h2 em{color:var(--pink)}
+.casa p{color:var(--muted);margin-bottom:14px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pics img{border-radius:18px;height:100%;object-fit:cover}
+.pics img:first-child{grid-row:span 2;border:3px solid var(--gold)}
+.feats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.feats span{padding:7px 15px;border-radius:20px;border:1px solid rgba(255,255,255,.25);font-size:.88rem}
+
+/* carta */
+.carta{background:var(--deep)}
+.carta-head{text-align:center;max-width:640px;margin:0 auto 50px}
+.carta-head h2{font-size:clamp(2.2rem,5vw,3.6rem);margin:10px 0}
+.note{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:8px;background:rgba(255,122,99,.15);color:var(--coral);font-size:.85rem}
+.tabs{display:flex;justify-content:center;gap:10px;margin-bottom:36px;flex-wrap:wrap}
+.tab{background:none;border:2px solid rgba(255,255,255,.2);color:var(--cream);padding:10px 22px;border-radius:30px;font:inherit;font-weight:700;cursor:pointer}
+.tab.on{border-color:var(--pink);background:var(--pink);color:#fff}
+.menu{display:none;grid-template-columns:1fr 1fr;gap:18px 50px;max-width:900px;margin:0 auto}
+.menu.on{display:grid}
+.item{padding:16px 0;border-bottom:1px dashed rgba(216,178,90,.35)}
+.item .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.item h3{font-size:1.2rem}
+.item .p{font-family:'Playfair Display',serif;color:var(--gold);font-weight:800;white-space:nowrap}
+.item p{color:var(--muted);font-size:.92rem}
+.sig{font-size:.68rem;color:var(--deep);background:var(--lime);padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:middle;font-family:'DM Sans';font-weight:700;letter-spacing:.05em}
+.carta-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:50px auto 0}
+.carta-pics img{border-radius:16px;aspect-ratio:4/5;object-fit:cover;width:100%}
+
+/* galeria */
+.gal h2{font-size:clamp(2rem,4.5vw,3.2rem);text-align:center;margin:10px 0 40px}
+.gal .eyebrow{display:block;text-align:center}
+.mosaic{columns:3 260px;column-gap:16px}
+.mosaic img{width:100%;margin-bottom:16px;border-radius:16px;break-inside:avoid;transition:transform .3s}
+.mosaic img:hover{transform:scale(1.02)}
+
+/* info */
+.info{background:var(--deep)}
+.info .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:50px}
+.info h2{font-size:clamp(2rem,4vw,2.8rem);margin:10px 0 24px}
+.hours li{display:flex;justify-content:space-between;padding:12px 16px;border-radius:10px;list-style:none}
+.hours li:nth-child(odd){background:rgba(255,255,255,.04)}
+.hours li.today{background:rgba(255,63,180,.18);outline:1px solid var(--pink)}
+.hours li.closed span:last-child{color:var(--coral)}
+.addr{margin-top:26px;font-size:1.05rem}
+.addr a{color:var(--lime)}
+.map{border-radius:18px;overflow:hidden;border:3px solid var(--teal2);min-height:380px}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:saturate(.8)}
+
+/* cta */
+.cta{text-align:center;background:linear-gradient(180deg,rgba(8,32,31,.7),rgba(8,32,31,.85)),url(img/neon.jpg) center/cover}
+.cta img{width:150px;height:150px;border-radius:50%;margin:0 auto 20px;border:4px solid var(--pink)}
+.cta h2{font-size:clamp(2rem,4.5vw,3.2rem)}
+.cta p{color:var(--muted);margin:12px auto 0;max-width:520px}
+
+footer{padding:30px 0;text-align:center;font-size:.85rem;color:var(--muted);background:#051514}
+footer a{color:var(--lime)}
+
+@media (max-width:860px){
+  .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(8,32,31,.97);padding:20px 6%;gap:16px}
+  .links.open{display:flex}
+  .burger{display:block}
+  .casa .grid,.info .grid{grid-template-columns:1fr}
+  .menu{grid-template-columns:1fr}
+  section{padding:70px 0}
+  .carta-pics{grid-template-columns:1fr 1fr}
+  .carta-pics img:last-child{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="Logo AVENATE"><span>AVENATE</span></a>
+    <button class="burger" id="burger" aria-label="Menú">☰</button>
+    <ul class="links" id="links">
+      <li><a href="#casa">La casa</a></li>
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#info">Horario</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap hero-in">
+    <p class="eyebrow">Cóctel · Café</p>
+    <h1 class="neon">AVENATE</h1>
+    <p class="sub">Coctelería de autor en pleno centro de Córdoba</p>
+    <p class="tag">Café de especialidad por la tarde, cócteles de autor por la noche y buen rollo a cualquier hora. En la Plaza del Escudo.</p>
+    <div class="btns">
+      <a class="btn btn-pink" href="#carta">Ver la carta</a>
+      <a class="btn btn-line" href="#info">Cómo llegar</a>
+    </div>
+    <div class="rating"><b>★ 4,9</b> en Google · más de 240 reseñas</div>
+  </div>
+</header>
+
+<div class="marquee"><div>Cócteles de autor ✦ Café de especialidad ✦ Plaza del Escudo ✦ Córdoba ✦ El buen rollo también forma parte del servicio ✦ Cócteles de autor ✦ Café de especialidad ✦ Plaza del Escudo ✦ Córdoba ✦ El buen rollo también forma parte del servicio ✦&nbsp;</div></div>
+
+<section class="casa floral" id="casa">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">La casa</p>
+      <h2>Un sitio <em>sin medias tintas</em></h2>
+      <p>Paredes turquesa, papel pintado de flores, terciopelo coral y un neón rosa que no pasa desapercibido. AVENATE es una coctelería pensada para quedarse un rato más.</p>
+      <p>Por la tarde, café de especialidad bien hecho. Por la noche, cócteles de autor preparados con calma, delante de ti, en la barra.</p>
+      <div class="feats"><span>Cócteles de autor</span><span>Café de especialidad</span><span>Eventos temáticos</span><span>Centro de Córdoba</span></div>
+    </div>
+    <div class="pics">
+      <img src="img/barra.jpg" alt="Barra de AVENATE con taburetes de terciopelo" loading="lazy">
+      <img src="img/sillon.jpg" alt="Sillón verde lima con tapizado estampado" loading="lazy">
+      <img src="img/cuadro.jpg" alt="Detalle de la decoración" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="carta" id="carta">
+  <div class="wrap">
+    <div class="carta-head">
+      <p class="eyebrow">Carta</p>
+      <h2>Para cada hora del día</h2>
+      <span class="note">Carta de ejemplo: se cambia por la vuestra con sus precios reales</span>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-m="cocteles">Cócteles de autor</button>
+      <button class="tab" data-m="clasicos">Clásicos</button>
+      <button class="tab" data-m="cafe">Café</button>
+    </div>
+
+    <div class="menu on" id="cocteles">
+      <div class="item"><div class="row"><h3>Avestruz Verde<span class="sig">DE LA CASA</span></h3><span class="p">10 €</span></div><p>Ginebra, pepino, lima, albahaca y un toque de tónica.</p></div>
+      <div class="item"><div class="row"><h3>Plaza del Escudo</h3><span class="p">11 €</span></div><p>Ron añejo, naranja amarga, vermut rojo y canela.</p></div>
+      <div class="item"><div class="row"><h3>Neón Rosa</h3><span class="p">10 €</span></div><p>Vodka, frambuesa, lichi y espuma de limón.</p></div>
+      <div class="item"><div class="row"><h3>Barroco</h3><span class="p">11 €</span></div><p>Mezcal, pomelo, sirope de agave y sal ahumada.</p></div>
+      <div class="item"><div class="row"><h3>Terciopelo</h3><span class="p">10 €</span></div><p>Bourbon, melocotón, té negro y limón.</p></div>
+      <div class="item"><div class="row"><h3>Buen Rollo</h3><span class="p">7 €</span></div><p>Sin alcohol: maracuyá, menta, lima y soda.</p></div>
+    </div>
+
+    <div class="menu" id="clasicos">
+      <div class="item"><div class="row"><h3>Espresso Martini</h3><span class="p">10 €</span></div><p>Vodka, licor de café y espresso de especialidad recién hecho.</p></div>
+      <div class="item"><div class="row"><h3>Negroni</h3><span class="p">9 €</span></div><p>Ginebra, vermut rojo y bitter.</p></div>
+      <div class="item"><div class="row"><h3>Margarita</h3><span class="p">9 €</span></div><p>Tequila, triple seco y lima.</p></div>
+      <div class="item"><div class="row"><h3>Old Fashioned</h3><span class="p">10 €</span></div><p>Bourbon, azúcar y angostura.</p></div>
+      <div class="item"><div class="row"><h3>Mojito</h3><span class="p">9 €</span></div><p>Ron blanco, hierbabuena, lima y soda.</p></div>
+      <div class="item"><div class="row"><h3>Gin tonic</h3><span class="p">desde 9 €</span></div><p>Pregunta por las ginebras de la casa.</p></div>
+    </div>
+
+    <div class="menu" id="cafe">
+      <div class="item"><div class="row"><h3>Espresso</h3><span class="p">1,60 €</span></div><p>Café de especialidad, corto e intenso.</p></div>
+      <div class="item"><div class="row"><h3>Flat white</h3><span class="p">2,80 €</span></div><p>Doble espresso con leche texturizada.</p></div>
+      <div class="item"><div class="row"><h3>Latte</h3><span class="p">2,90 €</span></div><p>Con leche entera o bebida vegetal.</p></div>
+      <div class="item"><div class="row"><h3>Café de origen</h3><span class="p">3,20 €</span></div><p>Filtro con el origen del momento.</p></div>
+      <div class="item"><div class="row"><h3>Iced latte</h3><span class="p">3,20 €</span></div><p>Espresso, leche fría y hielo.</p></div>
+      <div class="item"><div class="row"><h3>Chocolate a la taza</h3><span class="p">3 €</span></div><p>Espeso, como tiene que ser.</p></div>
+    </div>
+
+    <div class="carta-pics">
+      <img src="img/espresso-martini.jpg" alt="Espresso martini y latte" loading="lazy">
+      <img src="img/cafe-carta.jpg" alt="Café junto a la carta de AVENATE" loading="lazy">
+      <img src="img/coctel-verde.jpg" alt="Cóctel verde de autor" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="gal floral" id="galeria">
+  <div class="wrap">
+    <span class="eyebrow">Galería</span>
+    <h2>Así se vive AVENATE</h2>
+    <div class="mosaic">
+      <img src="img/bartender.jpg" alt="Barra bajo el neón de AVENATE" loading="lazy">
+      <img src="img/sillon.jpg" alt="Sillón verde" loading="lazy">
+      <img src="img/latte.jpg" alt="Latte art" loading="lazy">
+      <img src="img/neon.jpg" alt="Neón rosa AVENATE" loading="lazy">
+      <img src="img/coctel-verde.jpg" alt="Cóctel verde" loading="lazy">
+      <img src="img/barra.jpg" alt="Barra y taburetes" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">Horario</p>
+      <h2>Cuándo venir</h2>
+      <ul class="hours" id="hours">
+        <li data-d="1" class="closed"><span>Lunes</span><span>Cerrado</span></li>
+        <li data-d="2"><span>Martes</span><span>16:00 – 01:00</span></li>
+        <li data-d="3"><span>Miércoles</span><span>16:00 – 01:00</span></li>
+        <li data-d="4"><span>Jueves</span><span>15:00 – 02:00</span></li>
+        <li data-d="5"><span>Viernes</span><span>13:00 – 02:00</span></li>
+        <li data-d="6"><span>Sábado</span><span>13:00 – 02:00</span></li>
+        <li data-d="0"><span>Domingo</span><span>13:00 – 00:00</span></li>
+      </ul>
+      <p class="addr">📍 Plaza del Escudo 1, Centro · 14008 Córdoba<br>
+      <a href="https://www.google.com/maps/search/?api=1&query=AVENATE+Plaza+del+Escudo+1+C%C3%B3rdoba" target="_blank" rel="noopener">Abrir en Google Maps →</a></p>
+    </div>
+    <div class="map">
+      <iframe src="https://maps.google.com/maps?q=Plaza%20del%20Escudo%201%2C%2014008%20C%C3%B3rdoba&z=17&output=embed" loading="lazy" title="Mapa AVENATE"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <img src="img/logo.jpg" alt="Avestruz de AVENATE">
+    <h2>¿Nos vemos en la barra?</h2>
+    <p>Escríbenos por Instagram para reservas, grupos o eventos.</p>
+    <div class="btns"><a class="btn btn-pink" href="https://www.instagram.com/avenate.coctel/" target="_blank" rel="noopener">@avenate.coctel</a></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 AVENATE Cóctel-Café · Web de muestra diseñada por <a href="https://wovnex.dev" target="_blank" rel="noopener">Wovnex</a></p>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40));
+const links=document.getElementById('links');
+document.getElementById('burger').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  document.querySelectorAll('.menu').forEach(m=>m.classList.toggle('on',m.id===t.dataset.m));
+});
+const d=new Date().getDay();
+document.querySelector('#hours li[data-d="'+d+'"]')?.classList.add('today');
+</script>
+</body>
+</html>
